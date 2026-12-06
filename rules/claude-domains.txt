@@ -1,0 +1,35 @@
+# Claude 相关域名清单（唯一真源）
+# 格式：<匹配方式>,<域名>
+#   suffix = Clash 的 DOMAIN-SUFFIX，匹配该域名及所有子域名
+#   exact  = Clash 的 DOMAIN，只匹配这一个完整域名
+# 依据：Claude Code 官方网络清单 https://code.claude.com/docs/en/network-config
+#       Claude 桌面端网络清单   https://code.claude.com/docs/en/desktop
+#       社区整理（已逐条核对）  https://ip.net.coffee/claude/site.html
+# 改这份清单时，同步改 scripts/clash-verge-global-script.js 里的 SUFFIXES / EXACT。
+
+# Claude 核心（已覆盖 api.、platform.、sso.、downloads.、mcp-proxy. 等子域名）
+suffix,anthropic.com
+suffix,claude.ai
+suffix,claude.com
+suffix,claude.app
+suffix,clau.de
+suffix,claude.dev
+suffix,claudeusercontent.com
+suffix,claudemcpclient.com
+suffix,claudemcpcontent.com
+
+# 登录验证和静态资源
+suffix,hcaptcha.com
+exact,anthropic.auth0.com
+exact,servd-anthropic-website.b-cdn.net
+
+# Claude Code 遥测（官方列出的两个地址；注意第二个中间是连字符，不是 datadoghq.com 的子域名）
+exact,http-intake.logs.us5.datadoghq.com
+exact,browser-intake-us5-datadoghq.com
+
+# 客服、付款和身份验证（KYC）
+suffix,intercom.io
+suffix,intercomcdn.com
+suffix,stripe.com
+suffix,stripe.network
+suffix,withpersona.com
